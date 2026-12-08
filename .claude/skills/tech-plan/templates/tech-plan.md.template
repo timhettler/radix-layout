@@ -5,7 +5,8 @@
 
 # {{Title}} — tech plan
 
-**Status:** {{Status}} **Owner:** {{Owner}} **Started:** {{Started}} **PRs:** {{PRs}}
+**Status:** {{Status}} **Owner:** {{Owner}} **Ticket:** {{Ticket}} **Started:** {{Started}}
+**PRs:** {{PRs}}
 
 ## Problem
 

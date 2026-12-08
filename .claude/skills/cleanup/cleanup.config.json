@@ -1,5 +1,6 @@
 {
   "forge": "github",
   "baseBranch": "main",
-  "worktreeRoot": ".claude/worktrees/"
+  "worktreeRoot": ".claude/worktrees/",
+  "ticketSkill": null
 }
