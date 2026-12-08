@@ -6,23 +6,5 @@
   "worktreeSkill": "worktree",
   "lessons": "docs/lessons",
   "checkBar": "docs/README.md",
-  "review": {
-    "copilot": null,
-    "skipWhenOnly": ["docs/decisions/"],
-    "adversarialAgent": "adversarial-reviewer",
-    "adversarialWhenAny": [
-      ".github/workflows/**",
-      ".husky/**",
-      "scripts/**",
-      "lib/scripts/**",
-      "lib/package.json",
-      "lib/vite.config.ts",
-      "config/**",
-      "turbo.json",
-      "lint-staged.config.mjs",
-      "commitlint.config.mjs"
-    ],
-    "editorialAgent": "editorial-reviewer",
-    "editorialWhenAny": ["**"]
-  }
+  "reviewSkill": "review"
 }

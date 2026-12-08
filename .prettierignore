@@ -7,3 +7,12 @@ node_modules
 yarn.lock
 **/CHANGELOG.md
 **/next-env.d.ts
+
+# Kit skill files, kept as published so that updating them is a straight copy.
+.claude/skills/cleanup/*
+.claude/skills/pr/*
+.claude/skills/review/*
+.claude/skills/steward/*
+.claude/skills/tech-plan/*
+.claude/skills/worktree/*
+!.claude/skills/*/*.config.*

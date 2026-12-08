@@ -4,7 +4,7 @@
   item on one line.
 -->
 
-**Owner:** {{Owner}} **Started:** {{Started}} **PRs:** {{PRs}}
+**Owner:** {{Owner}} **Ticket:** {{Ticket}} **Started:** {{Started}} **PRs:** {{PRs}}
 
 ## Problem
 

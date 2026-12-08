@@ -86,6 +86,10 @@ function scan(file: string, source: string): Violation[] {
   let quoteDepth = 0;
   /** Whether a list is open, which tells four spaces of code from four of content. */
   let inList = false;
+  /** Whether the last line was paragraph text, which a following line continues. */
+  let inParagraph = false;
+  /** The first line after an inline comment that spans lines. */
+  let hiddenUntil = 0;
 
   const report = (index: number, text: string, reason: string) =>
     violations.push({ file, line: index + 1, text, reason });
@@ -107,7 +111,9 @@ function scan(file: string, source: string): Violation[] {
       continue;
     }
 
-    // Only a `<!--` that starts a block spans lines; an unclosed one mid-paragraph is literal text.
+    if (index < hiddenUntil) continue;
+    // A block-start `<!--` runs to its `-->`. One mid-paragraph hides lines only up to a `-->`
+    // before the paragraph ends; without one it's literal text.
     if (inComment) {
       if (body.includes("-->")) inComment = false;
       continue;
@@ -115,7 +121,19 @@ function scan(file: string, source: string): Violation[] {
     if (COMMENT_BLOCK.test(body) && !body.includes("-->")) {
       inComment = true;
       inTable = false;
+      inParagraph = false;
       continue;
+    }
+    const inlineOpen = body.lastIndexOf("<!--");
+    if (inlineOpen !== -1 && !body.slice(inlineOpen).includes("-->")) {
+      const rest = lines.slice(index + 1);
+      const paragraphEnd = rest.findIndex(
+        (next) => unquote(next).body.trim() === "",
+      );
+      const close = rest
+        .slice(0, paragraphEnd < 0 ? undefined : paragraphEnd)
+        .findIndex((next) => next.includes("-->"));
+      if (close !== -1) hiddenUntil = index + 2 + close;
     }
 
     if (inHtmlBlock) {
@@ -150,6 +168,7 @@ function scan(file: string, source: string): Violation[] {
       htmlOpen
     ) {
       inTable = false;
+      inParagraph = false;
     }
 
     quoteDepth = depth;
@@ -179,6 +198,13 @@ function scan(file: string, source: string): Violation[] {
     }
 
     const rowContent = row.trim();
+    const continues = inParagraph;
+    const blockLine =
+      rowContent === "" ||
+      ATX_HEADING.test(body) ||
+      BREAK_OR_UNDERLINE.test(body) ||
+      commentBlock;
+    inParagraph = !blockLine && !inTable && !TABLE_ROW.test(rowContent);
     if (!TABLE_ROW.test(rowContent) || inTable) continue;
 
     const header = cells(rowContent);
@@ -199,6 +225,11 @@ function scan(file: string, source: string): Violation[] {
         : cells(below.body.trim());
 
     if (delimiter === null || !isDelimiterRow(delimiter)) {
+      // A paragraph line starting with `|` is a wrapped sentence, unless it splits into cells.
+      if (continues && header.length < 2 && !/(?<!\\)\|$/.test(rowContent)) {
+        inParagraph = true;
+        continue;
+      }
       report(
         index,
         rowContent,

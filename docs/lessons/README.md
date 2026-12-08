@@ -4,6 +4,12 @@ Mistakes that recur, one file per kind of work, such as `git-and-prs.md` or
 `dev-environment.md`. Read the file for the work you're about to do. When
 unsure, `grep -rl '<symptom>' docs/lessons/`.
 
+**A lesson is the last resort.** First make the mistake impossible or loud: a
+lint rule, a script, a hook or a test. Failing that, fix the doc that owns the
+topic, such as `CLAUDE.md`, a skill, a guideline or a module's own docs, since
+those are read where the work happens. Write a lesson only when neither can hold
+it.
+
 **The bar for an entry.** Add one only if every line holds:
 
 1. **Someone already got it wrong**, or predictably would.
@@ -11,12 +17,7 @@ unsure, `grep -rl '<symptom>' docs/lessons/`.
    test name, commit or PR already records it.
 3. **It will still be true next quarter.** Anything that expires sooner is a
    plan item or a code comment.
-4. **It isn't already in `CLAUDE.md` or a skill.** Those load anyway, and a
-   second copy rots at its own rate. Write one when reality contradicts them.
-5. **It's cross-cutting.** Something specific to one module goes in that
-   module's docs.
-6. **Tooling can't catch it.** If a linter or formatter could, teach the tooling
-   instead.
+4. **It's cross-cutting.** No one module, tool or doc owns it.
 
 **Anatomy.** A bulleted entry opens with its claim in bold, then gives the
 mechanism, the symptom it shows, and what to do instead. Name the misleading

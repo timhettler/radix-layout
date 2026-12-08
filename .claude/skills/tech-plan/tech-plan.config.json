@@ -5,7 +5,11 @@
     "archive": "docs/decisions/planning/archive"
   },
   "project": null,
+  "tickets": null,
   "format": "source ~/.nvm/nvm.sh && nvm use && yarn prettier --write",
-  "destinations": { "adr": "docs/decisions/adr", "lessons": "docs/lessons" },
+  "destinations": {
+    "adr": "docs/decisions/adr",
+    "lessons": "docs/lessons"
+  },
   "prSkill": "pr"
 }

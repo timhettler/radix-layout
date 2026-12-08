@@ -1,0 +1,33 @@
+# ADR NNNN — The decision, stated as a sentence
+
+**Date:** YYYY-MM-DD **Supersedes:** —
+
+<!-- One paragraph: what this resolves, linking whatever deferred it. Delete each comment. -->
+
+## Context
+
+<!-- The world on the decision date: the forces, the constraints, what was known. -->
+
+## Decision
+
+### 1. A rule, stated as a sentence
+
+<!-- One subsection per rule, so other docs can cite `§ 1`. -->
+
+## Consequences
+
+<!-- Bold-led bullets: what this makes easy, what it makes hard, and what it costs. -->
+
+## Alternatives considered
+
+### An alternative
+
+<!-- What it was, and why not. -->
+
+## Revisit when
+
+<!-- The triggers that would reopen this decision. -->
+
+## Amendments
+
+<!-- `- **YYYY-MM-DD (#PR)** — § N: what changed.` Delete this section until there is one. -->

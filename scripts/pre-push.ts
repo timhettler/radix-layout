@@ -63,7 +63,7 @@ if (heads.length === 0) {
   process.exit(0);
 }
 
-// The checks read the working tree, so they vouch only for HEAD, and only while the tree is clean.
+// The checks read the working tree, untracked files too, so they vouch for HEAD only if it's clean.
 const head = git("rev-parse", "HEAD");
 if (!heads.includes(head)) {
   console.log(
@@ -82,7 +82,8 @@ const dirty = uncommitted();
 if (dirty !== "") {
   console.log(
     `pre-push: skipped, because uncommitted changes would be checked instead of HEAD:\n${dirty}\n` +
-      "Commit or stash them to run the checks; CI runs them either way.",
+      "Commit, stash (`git stash -u` for untracked files) or ignore them to run the checks; CI " +
+      "runs them either way.",
   );
   process.exit(0);
 }

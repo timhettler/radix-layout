@@ -1,9 +1,8 @@
 # Code comments
 
-The long form of `CLAUDE.md` § Writing on comments, whether a person or an agent
-writes them. JSDoc on exports is consumer docs, published with the package, so
-it isn't held to the one-line budget. No tooling checks any of this, which is
-why it is prose.
+The authority on what a comment says, whether a person or an agent writes it.
+JSDoc on exports is consumer docs, published with the package, so it isn't held
+to the one-line budget. No tooling checks any of this, which is why it is prose.
 
 ## What a comment is for
 
@@ -51,6 +50,14 @@ markers, doc comments a tool publishes, licence headers and shebangs.
 
 A TODO names a concrete problem that still applies, or it goes. A warning states
 the exact invariant or consequence; a bare "IMPORTANT" or "HACK" says nothing.
+
+## Env templates
+
+A `.env.example` lists every variable, so it has to scan. A variable gets a
+comment only when its name and value don't say how to set it: where the value
+comes from and at what scope, which file it belongs in, or what breaks if it's
+wrong. How values are derived, layered or used belongs in the doc that owns it,
+and the header can point there once. A real `.env` needs no comments.
 
 ## Length and the final test
 
